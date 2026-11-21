@@ -19,6 +19,7 @@ import {
   SHELL_RADIUS,
   type ShapeData,
 } from "@/lib/particleShapes";
+import { EARTH_MASK_URL } from "@/lib/sceneAssets";
 import { atmosphereFragment, atmosphereVertex, particleFragment, particleVertex } from "./shaders";
 
 /**
@@ -185,21 +186,9 @@ export function ParticleMorph({ count, shape: shapeSource = { type: "default" },
     gsap.killTweensOf(fades);
     for (const id of STEP_IDS) fades[id] = 0;
     (async () => {
-      const mask = await loadLandMask("/textures/earth-mask.png");
+      const mask = await loadLandMask(EARTH_MASK_URL);
       const globe = buildGlobe(count, mask);
       const scatter = buildScatter(count);
-
-      let shape: ShapeData | null = null;
-      try {
-        if (shapeSource.type === "portrait") {
-          shape = await loadPortraitShape(shapeSource.url, count, shapeSource);
-        } else if (shapeSource.type === "model") {
-          shape = geometryShape(await loadModelGeometry(shapeSource.url), count);
-        }
-      } catch (err) {
-        console.warn(`[ParticleMorph] Could not load the shape, using the default.`, err);
-      }
-      shape ??= geometryShape(defaultShapeGeometry(), count);
 
       const random = new Float32Array(count * 4);
       for (let i = 0; i < random.length; i++) random[i] = Math.random();
@@ -209,32 +198,78 @@ export function ParticleMorph({ count, shape: shapeSource = { type: "default" },
       g.setAttribute("position", new THREE.BufferAttribute(globe.positions, 3));
       g.setAttribute("aGlobe", new THREE.BufferAttribute(globe.positions, 3));
       g.setAttribute("aScatter", new THREE.BufferAttribute(scatter, 3));
-      g.setAttribute("aShape", new THREE.BufferAttribute(shape.positions, 3));
-      g.setAttribute("aShade", new THREE.BufferAttribute(shape.shade, 1));
-      shapeMeta.current = {
-        minY: shape.minY,
-        maxY: shape.maxY,
-        brightness: shapeSource.type === "portrait" ? (shapeSource.brightness ?? 1.1) : 1,
-      };
+      // The About shape (portrait) loads after the globe is up (startShape
+      // below), so the hero never waits for it. Until then a copy of the
+      // cloud stands in, unlit (shade 0), so it shows nothing.
+      g.setAttribute("aShape", new THREE.BufferAttribute(scatter.slice(), 3));
+      g.setAttribute("aShade", new THREE.BufferAttribute(new Float32Array(count), 1));
+      shapeMeta.current.brightness = 0;
       g.setAttribute("aRandom", new THREE.BufferAttribute(random, 4));
       g.setAttribute("aKind", new THREE.BufferAttribute(globe.kinds, 1));
       setGeometry(g);
+
+      // About's shape: copied into the stand-in's buffers, then faded in, so
+      // it never pops (a visitor who landed on About sees it appear).
+      let shapeStarted = false;
+      const startShape = () => {
+        if (shapeStarted || cancelled) return;
+        shapeStarted = true;
+        whenIdle(async () => {
+          let shape: ShapeData | null = null;
+          try {
+            if (shapeSource.type === "portrait") {
+              shape = await loadPortraitShape(shapeSource.url, count, shapeSource);
+            } else if (shapeSource.type === "model") {
+              shape = geometryShape(await loadModelGeometry(shapeSource.url), count);
+            }
+          } catch (err) {
+            console.warn(`[ParticleMorph] Could not load the shape, using the default.`, err);
+          }
+          shape ??= geometryShape(defaultShapeGeometry(), count);
+          if (cancelled) return;
+          for (const [name, data] of [
+            ["aShape", shape.positions],
+            ["aShade", shape.shade],
+          ] as const) {
+            const attr = g.getAttribute(name) as THREE.BufferAttribute;
+            (attr.array as Float32Array).set(data);
+            attr.needsUpdate = true;
+          }
+          const meta = shapeMeta.current;
+          meta.minY = shape.minY;
+          meta.maxY = shape.maxY;
+          const brightness = shapeSource.type === "portrait" ? (shapeSource.brightness ?? 1.1) : 1;
+          gsap.to(meta, { brightness, duration: reduceMotion.current ? 0 : 0.8, ease: "power2.out" });
+        });
+      };
 
       // Intro: particles fly in from the cloud and assemble the globe
       // (skipped with reduced motion: the globe is simply there). Landing
       // where a step picture shows (How I work, About: a reload there, a
       // #process link), it waits for that picture, so they assemble into
-      // it, not the earth.
+      // it, not the earth. html.scene-live fades out the hero's CSS
+      // stand-in (.globe-ghost) as the particles arrive. The About shape
+      // is built after the fly-in, so it can't stutter it; at once when
+      // landing further down the page, where About is near.
       let introStarted = false;
       const startIntro = () => {
         if (introStarted || cancelled) return;
         introStarted = true;
-        if (reduceMotion.current) sceneState.intro = 1;
-        else gsap.fromTo(sceneState, { intro: 0 }, { intro: 1, duration: 2.6, ease: "power3.out", delay: 0.15 });
+        document.documentElement.classList.add("scene-live");
+        if (reduceMotion.current) {
+          sceneState.intro = 1;
+          startShape();
+        } else {
+          gsap.fromTo(sceneState, { intro: 0 }, { intro: 1, duration: 2.6, ease: "power3.out", delay: 0.15, onComplete: startShape });
+        }
       };
       const waitFor = sceneState.pictures > 0.5 ? sceneState.iconTarget : null;
-      if (waitFor) window.setTimeout(startIntro, 2500);
-      else startIntro();
+      if (waitFor) {
+        startShape();
+        window.setTimeout(startIntro, 2500);
+      } else {
+        startIntro();
+      }
 
       // The How I work step pictures, built in a worker (a ray per dot,
       // ~0.1–0.5 s a picture), Discover first. Without workers, one per
@@ -283,10 +318,12 @@ export function ParticleMorph({ count, shape: shapeSource = { type: "default" },
         onMainThread([...STEP_IDS]);
       }
     })();
+    const meta = shapeMeta.current;
     return () => {
       cancelled = true;
       worker?.terminate();
       gsap.killTweensOf(fades);
+      gsap.killTweensOf(meta);
     };
     // Re-run only when the shape source actually changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps

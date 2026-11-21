@@ -1,5 +1,6 @@
 import { getContent } from "@/content";
 import { localeInfo } from "@/lib/locales";
+import { analyticsOn, trackAttrs } from "@/lib/analytics";
 import { Icon } from "../ui/Icon";
 import { Placeholder, isTodo } from "../ui/Placeholder";
 import { Logo } from "../ui/primitives";
@@ -59,7 +60,7 @@ export async function Footer() {
               </span>
             </span>
           ) : (
-            <a href={footer.resume.href} className="footer-btn" {...(/^https?:\/\//.test(footer.resume.href) ? external(footer.resume.href) : { download: true })}>
+            <a href={footer.resume.href} className="footer-btn" {...trackAttrs("resume_view", { location: "footer" })} {...(/^https?:\/\//.test(footer.resume.href) ? external(footer.resume.href) : { download: true })}>
               <Icon name="fileDown" size={24} />
               <span>
                 <small>{footer.resume.hint}</small>
@@ -74,7 +75,7 @@ export async function Footer() {
               <b>{footer.github.bottom}</b>
             </span>
           </a>
-          <a href={`mailto:${site.email}`} className="footer-btn">
+          <a href={`mailto:${site.email}`} className="footer-btn" {...trackAttrs("contact_click", { method: "email", location: "footer" })}>
             <Icon name="mail" size={24} />
             <span>
               <small>{footer.emailButton.top}</small>
@@ -92,6 +93,14 @@ export async function Footer() {
       <div className="container">
         <div className="footer-small">
           <p>{footer.smallPrint}</p>
+          {analyticsOn && (
+            <p>
+              {footer.privacy.text}{" "}
+              <a href={footer.privacy.href} {...external(footer.privacy.href)}>
+                {footer.privacy.optOut}
+              </a>
+            </p>
+          )}
         </div>
         <div className="footer-bottom">
           <span>

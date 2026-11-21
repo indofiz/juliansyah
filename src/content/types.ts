@@ -183,6 +183,8 @@ export type Project = {
   flagship?: boolean;
   /** Dummy entries hold a slot until a real project replaces them. */
   dummy?: boolean;
+  /** Sitemap date (YYYY-MM-DD): change it when the case study's content changes. */
+  updated?: string;
   caseStudy: CaseStudy;
 };
 

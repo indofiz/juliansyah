@@ -173,11 +173,80 @@
   will-change: opacity, transform;
 }
 
+/* Stand-in for the globe until the 3D arrives (SceneCanvas starts it a few
+   seconds after the page): the atmosphere's glowing rim, brightest top-left
+   like the real light, on the same circle as the bars' --r / --cy. It
+   breathes while it waits. The outer element fades with the scroll
+   (ScrollFx); the rim fades out once the particles start flying in
+   (html.scene-live) and then stops painting. Without WebGL it stays, still. */
+.globe-ghost {
+  --r: calc(0.366 * min(100vh, 62.5vw));
+  --cy: 90vh;
+  /* Strength of the inner haze, the ring inside the edge, the edge itself
+     and the glow around it (brighter on phones, mobile.css). */
+  --ghost-fill: 0.05;
+  --ghost-ring: 0.14;
+  --ghost-edge: 0.6;
+  --ghost-glow: 0.16;
+  position: absolute;
+  top: calc(var(--cy) - var(--r));
+  left: 50%;
+  z-index: 0;
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.globe-ghost-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  -webkit-mask-image: linear-gradient(155deg, #000 15%, rgb(0 0 0 / 0.3) 85%);
+  mask-image: linear-gradient(155deg, #000 15%, rgb(0 0 0 / 0.3) 85%);
+  transition:
+    opacity 1.4s ease 0.2s,
+    visibility 0s linear 1.6s;
+}
+
+.globe-ghost-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--accent-rgb) / var(--ghost-fill)) 0%,
+    rgb(var(--accent-rgb) / calc(var(--ghost-fill) * 0.6)) 70%,
+    rgb(var(--accent-rgb) / var(--ghost-ring)) 90%,
+    rgb(var(--accent-rgb) / var(--ghost-edge)) 98.5%,
+    transparent 100%
+  );
+  box-shadow: 0 0 calc(var(--r) * 0.22) rgb(var(--accent-rgb) / var(--ghost-glow));
+  animation: globe-ghost-breathe 3.2s ease-in-out infinite;
+}
+
+@keyframes globe-ghost-breathe {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.scene-live .globe-ghost-rim {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.no-webgl .globe-ghost-rim::before {
+  animation: none;
+}
+
 /* Portrait: the globe is sized by width (see ParticleMorph). Its centre
    (--cy) changes with the hero keyframe's mobile override at ≤ 900px wide
    (mobile.css), not with the shape of the screen. */
 @media (max-aspect-ratio: 1/1) {
-  .hero-bars {
+  .hero-bars,
+  .globe-ghost {
     --r: calc(0.366 * 90vw);
   }
 }

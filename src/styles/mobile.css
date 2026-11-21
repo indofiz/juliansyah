@@ -396,8 +396,21 @@
 
   /* Glass bars: wider gaps (same total width) and more frosted than desktop.
      --cy is the globe's centre: mobile hero keyframe y = -0.64 → 82vh. */
-  .hero-bars {
+  .hero-bars,
+  .globe-ghost {
     --cy: 82vh;
+  }
+
+  /* The globe's stand-in shows mostly through the gaps between the more
+     frosted bars here, so it glows brighter than on desktop. */
+  .globe-ghost {
+    --ghost-fill: 0.08;
+    --ghost-ring: 0.24;
+    --ghost-edge: 0.95;
+    --ghost-glow: 0.3;
+  }
+
+  .hero-bars {
     --bar: calc(var(--r) * 0.62);
     --gap: calc(var(--r) * 0.12);
   }

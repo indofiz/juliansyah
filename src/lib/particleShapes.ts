@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { loadImage } from "./sceneAssets";
 
 /**
  * Every shape returns a Float32Array of `count * 3` positions. All shapes use
@@ -20,9 +21,8 @@ export const KIND_OCEAN = 2;
 export const SHELL_RADIUS = 1.36;
 
 export async function loadLandMask(url: string): Promise<LandMask> {
-  const img = new Image();
-  img.src = url;
-  await img.decode();
+  // Shared with SceneCanvas, which requests it while the scene's code downloads.
+  const img = await loadImage(url);
   const canvas = document.createElement("canvas");
   canvas.width = img.naturalWidth;
   canvas.height = img.naturalHeight;

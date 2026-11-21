@@ -19,6 +19,12 @@ export async function Hero() {
   return (
     <section className="hero-layer" aria-labelledby="hero-title">
       <span className="hero-gradient" aria-hidden="true" />
+      {/* Stand-in for the globe while the 3D loads (it starts a few seconds
+          after the page, see SceneCanvas): its glowing rim, in the same
+          spot, painted with the headline. Fades out as the particles fly in. */}
+      <span className="globe-ghost" aria-hidden="true">
+        <span className="globe-ghost-rim" />
+      </span>
       {/* Four frosted-glass panels over the globe. The globe looks soft
           through the glass; the thin gaps between panels show the raw,
           sharp particles, which read as glowing dotted strips. */}

@@ -1,5 +1,6 @@
 import { getContent } from "@/content";
 import { whatsappHref } from "@/lib/whatsapp";
+import { trackAttrs } from "@/lib/analytics";
 
 /**
  * Round chat button, fixed to the bottom-right corner of every page. It opens
@@ -17,7 +18,13 @@ import { whatsappHref } from "@/lib/whatsapp";
 export async function ChatButton() {
   const { contact } = await getContent();
   return (
-    <a className="chat-fab" href={whatsappHref(contact.whatsapp.number, contact.whatsapp.text)} target="_blank" rel="noopener noreferrer">
+    <a
+      className="chat-fab"
+      href={whatsappHref(contact.whatsapp.number, contact.whatsapp.text)}
+      target="_blank"
+      rel="noopener noreferrer"
+      {...trackAttrs("contact_click", { method: "whatsapp", location: "chat_button" })}
+    >
       <span className="chat-fab-label">{contact.chat.label}</span>
       {/* A rounded speech bubble with its tail at the bottom right, and a smile. */}
       <svg className="chat-fab-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

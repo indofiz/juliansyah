@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackAttrs } from "@/lib/analytics";
 import { useContent } from "./ContentProvider";
 import { LanguageLinks } from "./LanguagePicker";
 import { Icon } from "./ui/Icon";
@@ -92,7 +93,7 @@ export function MobileMenu({ path }: { path: string }) {
             <a href={nav.hire.href} className="btn btn-glow btn-block" onClick={close} tabIndex={tab}>
               {nav.hire.label}
             </a>
-            <a href={`mailto:${email}`} className="btn btn-ghost btn-block" onClick={close} tabIndex={tab}>
+            <a href={`mailto:${email}`} className="btn btn-ghost btn-block" onClick={close} tabIndex={tab} {...trackAttrs("contact_click", { method: "email", location: "menu" })}>
               {nav.email}
             </a>
             <span className="mm-email">{email}</span>

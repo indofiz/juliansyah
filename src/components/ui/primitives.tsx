@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import { getContent } from "@/content";
 import { localHref } from "@/lib/locales";
+import type { TrackAttrs } from "@/lib/analytics";
 
 export function Badge({
   icon = "shield",
@@ -35,6 +36,7 @@ export function Button({
   tone,
   children,
   className = "",
+  track,
 }: {
   href?: string;
   variant?: BtnVariant;
@@ -46,13 +48,15 @@ export function Button({
   tone?: string;
   children: ReactNode;
   className?: string;
+  /** Analytics event for clicks (trackAttrs in src/lib/analytics.ts). */
+  track?: TrackAttrs;
 }) {
   const cls = ["btn", `btn-${variant}`, size && `btn-${size}`, block && "btn-block", tone && `tone-${tone}`, className]
     .filter(Boolean)
     .join(" ");
   const external = /^https?:\/\//.test(href);
   return (
-    <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...track}>
       {icon && <Icon name={icon} size={16} />}
       {children}
       {iconEnd && <Icon name={iconEnd} size={16} className={`btn-icon-end btn-icon-${iconEnd}`} />}

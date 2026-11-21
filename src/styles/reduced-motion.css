@@ -76,7 +76,8 @@
   }
 
   .status-live::before,
-  .hero-eyebrow-spark {
+  .hero-eyebrow-spark,
+  .globe-ghost-rim::before {
     animation: none;
   }
 

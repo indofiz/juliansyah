@@ -20,8 +20,9 @@
 export const id: Record<string, string> = {
   /* ---- Site, navigation ---- */
   "Flutter developer, front-end developer and UI/UX designer": "Flutter developer, front-end developer, dan UI/UX designer",
-  "Juliansyah designs and builds Flutter apps and web front-ends from Pangkalpinang, Indonesia (UTC+7): UI/UX design, Flutter, React and Next.js, from first sketch to shipped release.":
-    "Juliansyah merancang dan membangun aplikasi Flutter dan front-end web dari Pangkalpinang, Indonesia (UTC+7): desain UI/UX, Flutter, React, dan Next.js, dari sketsa pertama hingga rilis.",
+  "Flutter & Front-end Developer, UI/UX Designer": "Developer Flutter & Front-end, Desainer UI/UX",
+  "Flutter apps and web front-ends, designed and built by Juliansyah in Pangkalpinang, Indonesia. UI/UX, Flutter, React and Next.js, from first sketch to release.":
+    "Aplikasi Flutter dan website, dirancang dan dibangun oleh Juliansyah di Pangkalpinang. Desain UI/UX, Flutter, React, dan Next.js, dari sketsa sampai rilis.",
   Work: "Karya",
   About: "Tentang",
   Playground: "Eksperimen",
@@ -321,6 +322,7 @@ export const id: Record<string, string> = {
   Links: "Tautan",
   "Next project": "Proyek berikutnya",
   "Case study": "Studi kasus",
+  "{platforms} case study": "Studi kasus {platforms}",
 
   /* ---- How I work ---- */
   "How I work": "Cara saya bekerja",
@@ -411,6 +413,8 @@ export const id: Record<string, string> = {
   "Built with Next.js, React Three Fiber and GSAP. The particle portrait is generated from a photo of me.":
     "Dibangun dengan Next.js, React Three Fiber, dan GSAP. Potret partikelnya dibuat dari foto saya.",
   "All rights reserved.": "Hak cipta dilindungi.",
+  "Visits are counted with Google Analytics. No ads, no cross-site tracking.": "Kunjungan dihitung dengan Google Analytics. Tanpa iklan, tanpa pelacakan lintas situs.",
+  "Opt out": "Nonaktifkan",
 
   /* ---- Interface ---- */
   "Skip to main content": "Langsung ke konten utama",
