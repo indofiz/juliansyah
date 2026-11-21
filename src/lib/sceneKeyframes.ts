@@ -40,8 +40,9 @@ export type SceneKeyframe = SceneValues & {
  * 0, or morph 1 or more, where the globe/picture is dissolved), or the
  * switch plays on screen.
  *
- * Note: the hero glass bars (.hero-bars in sections.css) are positioned to
- * match the hero values below. If you move the hero globe, update --cy / --r.
+ * Note: the hero glass bars and the globe's stand-in (.hero-bars and
+ * .globe-ghost in sections.css, mobile.css) are positioned to match the hero
+ * values below. If you move the hero globe, update their --cy / --r.
  */
 const hidden = { x: 0, y: 0.6, scale: 0.7, globeSpin: 4.8, shapeSpin: 0.6, morph: 0, sink: 0, opacity: 0, pictures: 0 };
 /**

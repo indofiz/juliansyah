@@ -31,7 +31,7 @@ export function ScrollFx() {
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom bottom", scrub: 0.8 },
       });
       // Screen 1: headline up, dashboard down (globe rises via ScrollScenes).
-      tl.to(".hero-gradient", { opacity: 0, duration: 0.8 }, 0)
+      tl.to(".hero-gradient, .globe-ghost", { opacity: 0, duration: 0.8 }, 0)
         .to(".hero-copy", { y: () => -window.innerHeight * 0.55, opacity: 0, duration: 0.75, ease: "power1.in" }, 0)
         .to(".hero-frame-wrap", { y: () => window.innerHeight * 0.8, duration: 0.9, ease: "power2.in" }, 0)
         // Screen 2: track-record copy, buttons and rows fade in around the
