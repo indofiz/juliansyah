@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type MouseEvent } from "react";
+import { trackAttrs } from "@/lib/analytics";
 import { localeCookie, localeInfo, localHref, locales, type Locale } from "@/lib/locales";
 import { usePopover } from "@/lib/usePopover";
 import { useContent } from "./ContentProvider";
@@ -61,6 +62,7 @@ export function LanguageLinks({ path, className, tabIndex }: LinksProps) {
             aria-current={l.id === current ? "true" : undefined}
             tabIndex={tabIndex}
             onClick={(e) => switchTo(e, l.id, current)}
+            {...(l.id !== current && trackAttrs("language_switch", { to: l.id }))}
           >
             <Flag locale={l.id} />
             <span className="lang-name">{l.label}</span>

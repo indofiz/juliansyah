@@ -2,13 +2,14 @@ import Image from "next/image";
 import { getContent } from "@/content";
 import { mailto } from "@/lib/mailto";
 import { whatsappHref } from "@/lib/whatsapp";
+import { trackAttrs, type TrackAttrs } from "@/lib/analytics";
 import { Icon } from "../ui/Icon";
 import { Placeholder, isTodo } from "../ui/Placeholder";
 import { Badge, Button } from "../ui/primitives";
 import { CopyEmail } from "../contact/CopyEmail";
 
 /** A link, or its label as a dashed placeholder while the href is a "TODO:". */
-function MaybeLink({ href, label, download }: { href: string; label: string; download?: boolean }) {
+function MaybeLink({ href, label, download, track }: { href: string; label: string; download?: boolean; track?: TrackAttrs }) {
   if (isTodo(href)) {
     return (
       <span className="todo" title={href}>
@@ -20,7 +21,7 @@ function MaybeLink({ href, label, download }: { href: string; label: string; dow
   const external = isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {};
   // download only works for files on this site; an external page just opens.
   return (
-    <a href={href} download={(download && !isExternal) || undefined} {...external}>
+    <a href={href} download={(download && !isExternal) || undefined} {...external} {...track}>
       {label}
     </a>
   );
@@ -65,16 +66,16 @@ export async function Contact() {
             </h2>
             <p className="cta-text">{contact.text}</p>
             <div className="btn-row cta-actions">
-              <Button href={mailHref} icon="send">
+              <Button href={mailHref} icon="send" track={trackAttrs("contact_click", { method: "email", location: "contact" })}>
                 {contact.primary}
               </Button>
-              <Button href={chatHref} variant="ghost" icon="whatsapp">
+              <Button href={chatHref} variant="ghost" icon="whatsapp" track={trackAttrs("contact_click", { method: "whatsapp", location: "contact" })}>
                 {contact.whatsapp.label}
               </Button>
             </div>
             <CopyEmail />
             <p className="cta-hiring">
-              {contact.hiring.text} <MaybeLink href={footer.resume.href} label={contact.hiring.resume} download />
+              {contact.hiring.text} <MaybeLink href={footer.resume.href} label={contact.hiring.resume} download track={trackAttrs("resume_view", { location: "contact" })} />
               <span aria-hidden="true"> · </span>
               <MaybeLink href={site.linkedin} label={contact.hiring.linkedin} />
             </p>

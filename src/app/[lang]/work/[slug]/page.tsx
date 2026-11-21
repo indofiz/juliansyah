@@ -5,7 +5,7 @@ import { getContent } from "@/content";
 import { contentFor } from "@/content/locale";
 import { defaultLocale, languageAlternates, localHref } from "@/lib/locales";
 import { getProject, nextProject } from "@/lib/projects";
-import { caseStudyJsonLd, jsonLdHtml } from "@/lib/jsonLd";
+import { caseStudyBreadcrumbJsonLd, caseStudyJsonLd, jsonLdHtml } from "@/lib/jsonLd";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ChatButton } from "@/components/ChatButton";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -31,14 +31,18 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   const { projects, caseStudyLabels, locale } = await getContent();
   const p = getProject(projects, slug);
   if (!p) return {};
-  const title = isTodo(p.name) ? caseStudyLabels.ogEyebrow : p.name;
+  // <title>: "Presensi PKP · Flutter case study" (the layout adds "| Juliansyah").
+  // Link previews get the outcome headline instead: it sells the work better.
+  const kind = caseStudyLabels.seoTitle.replace("{platforms}", p.platforms.join(" & "));
+  const title = isTodo(p.name) ? caseStudyLabels.ogEyebrow : `${p.name} · ${kind}`;
+  const shareTitle = isTodo(p.title) ? title : p.title;
   const path = `/work/${p.slug}`;
   return {
     title,
     description: p.summary,
     alternates: { canonical: localHref(path, locale), languages: languageAlternates(path) },
-    openGraph: { type: "article", title, description: p.summary, url: localHref(path, locale) },
-    twitter: { card: "summary_large_image", title, description: p.summary },
+    openGraph: { type: "article", title: shareTitle, description: p.summary, url: localHref(path, locale) },
+    twitter: { card: "summary_large_image", title: shareTitle, description: p.summary },
     // Placeholder projects stay out of search results until they're real.
     robots: p.dummy ? { index: false, follow: true } : undefined,
   };
@@ -66,7 +70,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/[lang]/work/
 
   return (
     <>
-      {!p.dummy && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(caseStudyJsonLd(p, t))} />}
+      {!p.dummy && (
+        <>
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(caseStudyJsonLd(p, t))} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(caseStudyBreadcrumbJsonLd(p, t))} />
+        </>
+      )}
       <SmoothScroll />
       <SiteHeader path={`/work/${p.slug}`} />
       <main id="main-content" className="cs">

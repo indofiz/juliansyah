@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { mailto } from "@/lib/mailto";
+import { track, trackAttrs } from "@/lib/analytics";
 import { Icon } from "../ui/Icon";
 import { useContent } from "../ContentProvider";
 
@@ -25,6 +26,7 @@ export function CopyEmail() {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const copy = async () => {
+    track("contact_click", { method: "copy_email", location: "contact" });
     window.clearTimeout(timer.current);
     let next: State = "done";
     let text: string = contact.copy.announce;
@@ -55,7 +57,7 @@ export function CopyEmail() {
 
   return (
     <div className="contact-email">
-      <a ref={address} href={mailto(email, contact.mail)}>
+      <a ref={address} href={mailto(email, contact.mail)} {...trackAttrs("contact_click", { method: "email", location: "contact_address" })}>
         {email}
       </a>
       <button type="button" className="btn btn-ghost btn-sm contact-copy" data-state={state} onClick={copy} aria-label={contact.copy.label}>

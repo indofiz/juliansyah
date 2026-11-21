@@ -10,6 +10,8 @@ import "@/styles/reduced-motion.css";
 import { getContent } from "@/content";
 import { clientContent } from "@/content/locale";
 import { ContentProvider } from "@/components/ContentProvider";
+import { Analytics } from "@/components/Analytics";
+import { analyticsOn } from "@/lib/analytics";
 import { languageAlternates, localeInfo, localHref, locales } from "@/lib/locales";
 import { paletteCss, paletteScript } from "@/lib/palettes";
 
@@ -20,7 +22,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { site, locale } = await getContent();
-  const title = `${site.name} | ${site.role}`;
+  // About 60 characters: Google cuts longer titles in results.
+  const title = `${site.name} · ${site.title}`;
   return {
     metadataBase: new URL(site.url),
     title: { default: title, template: `%s | ${site.name}` },
@@ -76,6 +79,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {t.ui.skip}
         </a>
         <ContentProvider value={clientContent(t)}>{children}</ContentProvider>
+        {analyticsOn && <Analytics />}
       </body>
     </html>
   );

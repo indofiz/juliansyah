@@ -16,7 +16,7 @@ import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { getContent } from "@/content";
-import { jsonLdHtml, personJsonLd } from "@/lib/jsonLd";
+import { homeJsonLd, jsonLdHtml } from "@/lib/jsonLd";
 
 // Sections answer a visitor's questions in order: who are you (hero, proof),
 // can you do what I need (work, how I work, about: me and what I do,
@@ -28,7 +28,7 @@ export default async function Home() {
   const t = await getContent();
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(personJsonLd(t))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(homeJsonLd(t))} />
       <SceneCanvas />
       <SmoothScroll />
       <ScrollScenes />

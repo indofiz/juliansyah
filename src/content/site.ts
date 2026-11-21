@@ -15,6 +15,8 @@ export const site = {
   name: "Juliansyah",
   wordmark: { first: "JULIAN", second: "SYAH" },
   role: "Flutter developer, front-end developer and UI/UX designer",
+  /** The home page <title> after the name (about 60 characters in all: Google cuts longer titles). */
+  title: "Flutter & Front-end Developer, UI/UX Designer",
   /** Confirmed by the user (2026-11-13). Used for canonical URLs, the sitemap, robots.txt, JSON-LD and Open Graph. */
   url: "https://juliansyah.com",
   email: "juliansyah.ekt17@gmail.com",
@@ -27,8 +29,11 @@ export const site = {
   /** IANA zone for WIB (UTC+7), which covers Bangka Belitung. */
   timeZone: "Asia/Jakarta",
   utcOffset: "UTC+7",
+  /** Meta description and JSON-LD. At most ~160 characters: Google cuts longer ones. */
   description:
-    "Juliansyah designs and builds Flutter apps and web front-ends from Pangkalpinang, Indonesia (UTC+7): UI/UX design, Flutter, React and Next.js, from first sketch to shipped release.",
+    "Flutter apps and web front-ends, designed and built by Juliansyah in Pangkalpinang, Indonesia. UI/UX, Flutter, React and Next.js, from first sketch to release.",
+  /** The home page's sitemap date: change it when the page's content changes. */
+  updated: "2026-11-21",
 };
 
 /** Social icons in the footer. A "TODO:" href renders as a dashed placeholder. */
@@ -213,6 +218,7 @@ function dummyProject(slug: string, platform: Platform, frame: LoopMedia["frame"
 export const projects: Project[] = [
   {
     slug: "presensi-pkp",
+    updated: "2026-11-16",
     name: "Presensi PKP",
     // User, 2026-11-16: the app replaced PAPER sign-in sheets (not fingerprint machines),
     // and lateness or absence now cuts the employee's bonus.
@@ -415,6 +421,7 @@ export const projects: Project[] = [
   },
   {
     slug: "alindo-company-website",
+    updated: "2026-11-17",
     name: "Alindo Company Website",
     title: "Redesigned an IT company's website so visitors see what it does from the first screen.",
     summary:
@@ -514,6 +521,7 @@ export const projects: Project[] = [
   },
   {
     slug: "malinau-portal",
+    updated: "2026-11-17",
     name: "Malinau Regency Portal",
     title: "Modernised a regency's official portal, from one screen of icon links to a home for its services, news and announcements.",
     summary:
@@ -687,6 +695,8 @@ export const caseStudyLabels = {
   links: "Links",
   next: "Next project",
   ogEyebrow: "Case study",
+  /** A case study's <title> after the project name ("Presensi PKP · Flutter case study"). */
+  seoTitle: "{platforms} case study",
   /** Brand colours and close-ups of the identity (caseStudy.brand). */
   brand: "Brand and pattern",
 };
@@ -943,6 +953,12 @@ export const footer = {
   lastUpdated: "Last updated",
   smallPrint: "Built with Next.js, React Three Fiber and GSAP. The particle portrait is generated from a photo of me.",
   rights: "All rights reserved.",
+  /** Shown only when Google Analytics is on (src/lib/analytics.ts). */
+  privacy: {
+    text: "Visits are counted with Google Analytics. No ads, no cross-site tracking.",
+    optOut: "Opt out",
+    href: "https://tools.google.com/dlpage/gaoptout",
+  },
 };
 
 /* ---------------------------------------------------------------------------
