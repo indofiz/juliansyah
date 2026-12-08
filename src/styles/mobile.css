@@ -1081,6 +1081,31 @@
     height: 2rem;
   }
 
+  /* Hero, lighter on phones (docs/plans/mobile-hero-lighter.md): a smaller
+     headline (3 lines at 390 wide instead of 4) and smaller client logos,
+     closer together. Tablets and desktop keep the sizes above. */
+  .hero-title {
+    font-size: 1.875rem;
+  }
+
+  .hero-frame .mock-marquee-set {
+    gap: 1.75rem;
+    padding-right: 1.75rem; /* = gap, or the loop jumps */
+  }
+
+  .hero-frame .mock-marquee-set img {
+    height: 2.25rem;
+  }
+
+  .hero-frame .mock-marquee-set .wide img {
+    height: 1.625rem;
+  }
+
+  /* The strip is 12px shorter (36px logos, not 48), so is its room. */
+  .hero-frame-wrap {
+    --peek: calc(4.9375rem + var(--chrome-bar));
+  }
+
   /* Before and after screenshots: one above the other. */
   .cs-ba {
     grid-template-columns: 1fr;
