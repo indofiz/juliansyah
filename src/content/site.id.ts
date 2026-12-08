@@ -36,11 +36,12 @@ export const id: Record<string, string> = {
   Language: "Bahasa",
 
   /* ---- Hero ---- */
-  "Hi, I'm": "Halo, saya",
-  "Your Technology Partner": "Mitra Teknologi Anda",
-  "I Engineer Digital Products That Solve Real Problems.": "Saya Membangun Produk Digital yang Menyelesaikan Masalah Nyata.",
-  "I'm a software engineer with a strong eye for design and a product-driven mindset. I turn complex challenges into intuitive, functional digital experiences that help businesses work better.":
-    "Saya software engineer dengan kepekaan desain yang kuat dan pola pikir yang berfokus pada produk. Saya mengubah tantangan yang rumit menjadi pengalaman digital yang intuitif dan fungsional, yang membantu bisnis bekerja lebih baik.",
+  // \u2060 (word joiner) keeps the dash on the line before it, never at the start of one.
+  "6+ Years Experience": "Pengalaman 6+ Tahun",
+  "I Design & Build Smart Web and Mobile Apps That Scale Your Business.":
+    "Saya Merancang & Membangun Aplikasi Web dan Mobile Cerdas yang Membesarkan Bisnis Anda.",
+  "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.":
+    "Memadukan 6 tahun keahlian frontend, mobile, dan UI/UX dengan alur kerja AI modern untuk mengubah ide yang rumit menjadi produk yang cepat dan intuitif\u2060—dipercaya oleh 12.000+ pengguna aktif.",
   "Let's Work Together": "Mari Bekerja Sama",
   "Explore My Work": "Lihat Karya Saya",
   // The dashboard mock (sample data, hidden from screen readers).
@@ -439,6 +440,7 @@ export const unchanged: string[] = [
   "Hot",
   "AI",
   "12K+",
+  "AI-Driven Product Engineer",
   "Web, UI/UX & mobile",
   "Platform",
   "Presensi PKP",

@@ -66,14 +66,14 @@ export const nav = {
  * 1. Hero: who are you?
  * ------------------------------------------------------------------------- */
 export const hero = {
-  /** The pill above the headline: "Hi, I'm <name> ✳ <tagline>". The ✳ is drawn by Hero.tsx. */
-  eyebrow: { greeting: "Hi, I'm", tagline: "Your Technology Partner" },
+  /** The pill above the headline: "<role> ✳ <experience>". The ✳ is drawn by Hero.tsx. Owner's copy, 2026-12-08. */
+  eyebrow: { role: "AI-Driven Product Engineer", experience: "6+ Years Experience" },
   /** Not shown in the hero any more; used as the footer line of the Open Graph image. */
   roles: "Flutter developer · Front-end developer · UI/UX designer",
-  title: "I Engineer Digital Products That Solve Real Problems.",
-  text: "I'm a software engineer with a strong eye for design and a product-driven mindset. I turn complex challenges into intuitive, functional digital experiences that help businesses work better.",
-  primary: { label: "Let's Work Together", href: "/#contact" },
-  secondary: { label: "Explore My Work", href: "/#work" },
+  title: "I Design & Build Smart Web and Mobile Apps That Scale Your Business.",
+  text: "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.",
+  primary: { label: "Explore My Work", href: "/#work" },
+  secondary: { label: "Let's Work Together", href: "/#contact" },
   /**
    * The dashboard under the buttons: a preview of the free design system.
    * The stat card is REAL (users, client logos). The sidebar, top

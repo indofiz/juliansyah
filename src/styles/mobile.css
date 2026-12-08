@@ -367,11 +367,15 @@
     margin-block: auto;
   }
 
+  /* One line on every phone: the text shrinks a little on narrow screens
+     instead of wrapping the ✳ onto a line of its own. */
   .hero-eyebrow {
+    flex-wrap: nowrap;
+    white-space: nowrap;
     margin-bottom: 1rem;
     padding: 0.3125rem 0.875rem;
     gap: 0.25rem 0.5rem;
-    font-size: 0.8125rem;
+    font-size: clamp(0.6875rem, 3.1vw, 0.8125rem);
   }
 
   .hero-eyebrow-spark {

@@ -3,7 +3,7 @@ import { Icon } from "../ui/Icon";
 import { Button, GlowFrame } from "../ui/primitives";
 import { DashboardMock } from "../mocks/DashboardMock";
 
-/** Eight-spoked asterisk between the greeting and the tagline. Drawn, not
+/** Eight-spoked asterisk between the role and the years of experience. Drawn, not
  *  typed: the ✳ character turns into a green emoji tile on Apple devices. */
 function Spark() {
   return (
@@ -15,7 +15,7 @@ function Spark() {
 
 /** Who are you? Greeting, one-line promise, what you get, and a preview of the design system. */
 export async function Hero() {
-  const { hero, site } = await getContent();
+  const { hero } = await getContent();
   return (
     <section className="hero-layer" aria-labelledby="hero-title">
       <span className="hero-gradient" aria-hidden="true" />
@@ -37,24 +37,22 @@ export async function Hero() {
 
       <div className="hero-copy container">
         <p className="hero-eyebrow">
-          <span>
-            {hero.eyebrow.greeting} <b>{site.name}</b>
-          </span>
+          <b>{hero.eyebrow.role}</b>
           <Spark />
           <span className="sr-only">, </span>
-          <span className="hero-eyebrow-tagline">{hero.eyebrow.tagline}</span>
+          <span>{hero.eyebrow.experience}</span>
         </p>
         <h1 id="hero-title" className="hero-title grad-text">
           {hero.title}
         </h1>
         <p className="hero-text">{hero.text}</p>
         <div className="hero-actions">
-          <Button href={hero.primary.href} iconEnd="arrowUpRight">
+          <Button href={hero.primary.href} iconEnd="arrowRight">
             {hero.primary.label}
           </Button>
           <a className="link-quiet" href={hero.secondary.href}>
             {hero.secondary.label}
-            <Icon name="arrowRight" size={15} />
+            <Icon name="arrowUpRight" size={15} />
           </a>
         </div>
       </div>
