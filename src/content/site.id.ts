@@ -36,11 +36,12 @@ export const id: Record<string, string> = {
   Language: "Bahasa",
 
   /* ---- Hero ---- */
-  "Hi, I'm": "Halo, saya",
-  "Your Technology Partner": "Mitra Teknologi Anda",
-  "I Engineer Digital Products That Solve Real Problems.": "Saya Membangun Produk Digital yang Menyelesaikan Masalah Nyata.",
-  "I'm a software engineer with a strong eye for design and a product-driven mindset. I turn complex challenges into intuitive, functional digital experiences that help businesses work better.":
-    "Saya software engineer dengan kepekaan desain yang kuat dan pola pikir yang berfokus pada produk. Saya mengubah tantangan yang rumit menjadi pengalaman digital yang intuitif dan fungsional, yang membantu bisnis bekerja lebih baik.",
+  // \u2060 (word joiner) keeps the dash on the line before it, never at the start of one.
+  "6+ Years Experience": "Pengalaman 6+ Tahun",
+  "I Design & Build Smart Web and Mobile Apps That Scale Your Business.":
+    "Saya Merancang & Membangun Aplikasi Web dan Mobile Cerdas yang Membesarkan Bisnis Anda.",
+  "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.":
+    "Memadukan 6 tahun keahlian frontend, mobile, dan UI/UX dengan alur kerja AI modern untuk mengubah ide yang rumit menjadi produk yang cepat dan intuitif\u2060—dipercaya oleh 12.000+ pengguna aktif.",
   "Let's Work Together": "Mari Bekerja Sama",
   "Explore My Work": "Lihat Karya Saya",
   // The dashboard mock (sample data, hidden from screen readers).
@@ -95,6 +96,70 @@ export const id: Record<string, string> = {
   "Built with": "Dibangun dengan",
   on: "di",
   ratings: "penilaian",
+
+  /* ---- PKP Smart ---- */
+  "One app and one account for Pangkalpinang's city services.": "Satu aplikasi dan satu akun untuk layanan Kota Pangkalpinang.",
+  "PKP Smart is the official super app of the Pangkalpinang city government. Citizens sign in once, verify who they are, and reach the city's services, news and updates from one home screen.":
+    "PKP Smart adalah super app resmi Pemerintah Kota Pangkalpinang. Warga cukup masuk sekali, memverifikasi identitasnya, lalu mengakses layanan, berita, dan informasi kota dari satu layar beranda.",
+  "Full stack: UI/UX, Flutter and auth backend": "Full stack: UI/UX, Flutter, dan backend autentikasi",
+  "registered citizens": "warga terdaftar",
+  "PKP Smart screens": "Tampilan PKP Smart",
+  "Home screen: a search bar, the city's services as a grid of tiles, news banners and the latest Pangkalpinang news":
+    "Layar beranda: kolom pencarian, layanan kota dalam bentuk grid, banner informasi, dan berita Pangkalpinang terbaru",
+  "All services, grouped by category: taxes and fees, payments, education and tourism": "Semua layanan, dikelompokkan per kategori: pajak dan retribusi, pembayaran, pendidikan, dan pariwisata",
+  "Pangkalpinang news: the latest stories from the city, each with a photo and a bookmark button": "Berita Pangkalpinang: kabar terbaru dari kota, masing-masing dengan foto dan tombol simpan",
+  "Profile: the citizen's account, settings for notifications, language and theme, and help": "Profil: akun warga, pengaturan notifikasi, bahasa, dan tema, serta bantuan",
+  "The Pangkalpinang city government wanted one official app where citizens handle parking, local taxes and city information without queuing or going to an office.":
+    "Pemerintah Kota Pangkalpinang menginginkan satu aplikasi resmi tempat warga mengurus parkir, pajak daerah, dan informasi kota tanpa antre dan tanpa datang ke kantor.",
+  "In a team of four, I designed the app, built it in **Flutter** for Android and iPhone, and worked on part of the **auth backend**.":
+    "Dalam tim berempat, saya merancang aplikasinya, membangunnya dengan **Flutter** untuk Android dan iPhone, dan ikut mengerjakan sebagian **backend autentikasi**.",
+  "A team of four: a project manager, two backend developers, and me on **UI/UX design**, the **Flutter** app and part of the **auth backend**":
+    "Tim berempat: seorang project manager, dua backend developer, dan saya di **desain UI/UX**, aplikasi **Flutter**, serta sebagian **backend autentikasi**",
+  "**Clean Architecture** with **BLoC**: data, domain and presentation in every feature, with typed errors mapped to friendly messages":
+    "**Clean Architecture** dengan **BLoC**: data, domain, dan presentation di setiap fitur, dengan error bertipe yang diterjemahkan menjadi pesan yang mudah dipahami",
+  "A home screen run from the city's **CMS**: banners, the service grid and categories, and news": "Layar beranda yang dikelola dari **CMS** kota: banner, grid dan kategori layanan, serta berita",
+  "**Guest mode**: browse the home screen, news and services before creating an account": "**Mode tamu**: melihat beranda, berita, dan layanan sebelum membuat akun",
+  "**Account verification**: e-mail or WhatsApp **OTP**, then the citizen's ID (NIK) checked against **Dukcapil**, the civil registry":
+    "**Verifikasi akun**: **OTP** lewat e-mail atau WhatsApp, lalu NIK warga dicocokkan dengan data **Dukcapil**",
+  "Services that stay **locked** until the account is verified, with the missing steps listed in place": "Layanan tetap **terkunci** sampai akun terverifikasi, dengan langkah yang belum selesai ditampilkan di tempat",
+  "Update and maintenance notices controlled from the CMS": "Pemberitahuan pembaruan dan pemeliharaan yang diatur dari CMS",
+  "An activity feed and a notification inbox, with push through **Firebase Cloud Messaging**": "Riwayat aktivitas dan kotak notifikasi, dengan push lewat **Firebase Cloud Messaging**",
+  "Light and dark themes, in Indonesian and English": "Tema terang dan gelap, dalam bahasa Indonesia dan Inggris",
+  "I designed the app shell every citizen passes through: onboarding, sign-in, home, services, news, activity, notifications and profile, plus the verification steps.":
+    "Saya merancang bagian inti aplikasi yang dilalui setiap warga: onboarding, masuk, beranda, layanan, berita, aktivitas, notifikasi, dan profil, ditambah langkah-langkah verifikasi.",
+  "**Flutter** with **Clean Architecture** and **BLoC**, and **Firebase Crashlytics**, **Performance Monitoring**, **Analytics** and **Cloud Messaging**. Every merge request runs the analyzer and the tests; **Codemagic** builds and uploads each release to the stores.":
+    "**Flutter** dengan **Clean Architecture** dan **BLoC**, serta **Firebase Crashlytics**, **Performance Monitoring**, **Analytics**, dan **Cloud Messaging**. Setiap merge request menjalankan analyzer dan tes; **Codemagic** membangun dan mengunggah setiap rilis ke store.",
+  "1,600+ tests": "1.600+ tes",
+  "Browse first, verify when it matters": "Lihat dulu, verifikasi saat dibutuhkan",
+  "Anyone can open the app and look around as a guest. Verification is asked for only when a citizen opens a service that needs it, and the lock sheet lists exactly which steps are missing.":
+    "Siapa pun bisa membuka aplikasi dan melihat-lihat sebagai tamu. Verifikasi baru diminta saat warga membuka layanan yang membutuhkannya, dan lembar kunci menampilkan langkah mana saja yang belum selesai.",
+  "Every paid call is a deliberate tap": "Setiap panggilan berbayar harus lewat ketukan",
+  "Each WhatsApp or e-mail code and each **Dukcapil** check costs the city money. A code is sent only when the citizen taps to send it, never on opening a page, and the identity check never retries on its own.":
+    "Setiap kode WhatsApp atau e-mail dan setiap pengecekan **Dukcapil** ada biayanya bagi pemerintah kota. Kode hanya dikirim saat warga mengetuk tombol kirim, tidak pernah saat halaman dibuka, dan pengecekan identitas tidak pernah mengulang sendiri.",
+  "One extra tap before the code arrives.": "Satu ketukan tambahan sebelum kode dikirim.",
+  "Fail open on the small things": "Hal kecil yang gagal tidak menghentikan aplikasi",
+  "If the update notice or the banners can't load, the app carries on without them instead of showing an error. Only a real blocking notice, like maintenance, stops the citizen.":
+    "Jika pemberitahuan pembaruan atau banner gagal dimuat, aplikasi tetap berjalan tanpanya, bukan menampilkan error. Hanya pemberitahuan yang memang memblokir, seperti pemeliharaan, yang menghentikan warga.",
+  "Each feature splits **data, domain and presentation**, and every failure is typed and turned into a clear message, so the rules are tested without a device: **1,600+ tests**.":
+    "Setiap fitur dipisah menjadi **data, domain, dan presentation**, dan setiap kegagalan bertipe lalu diubah menjadi pesan yang jelas, sehingga aturannya diuji tanpa perangkat: **1.600+ tes**.",
+  "Onboarding: Pangkalpinang's Kilometre Zero monument above “Welcome to Smart App Pangkalpinang”": "Onboarding: Tugu Nol Kilometer Pangkalpinang di atas tulisan “Welcome to Smart App Pangkalpinang”",
+  "First launch": "Pertama kali dibuka",
+  "Sign-in screen: the city emblem, a sign-in button, an “Explore first” button and account recovery through WhatsApp":
+    "Layar masuk: lambang kota, tombol masuk, tombol “Explore first”, dan pemulihan akun lewat WhatsApp",
+  "Sign in, or explore first": "Masuk, atau lihat-lihat dulu",
+  "The home screen for a guest: services, banners and news, with a lock on the services that need an account":
+    "Beranda untuk tamu: layanan, banner, dan berita, dengan ikon kunci pada layanan yang membutuhkan akun",
+  "Browsing as a guest": "Melihat-lihat sebagai tamu",
+  "A sheet over the home screen: verify first to use Parkir, with two steps to finish, e-mail or WhatsApp and identity (NIK)":
+    "Lembar di atas beranda: verifikasi dulu untuk memakai Parkir, dengan dua langkah yang harus diselesaikan, e-mail atau WhatsApp dan identitas (NIK)",
+  "A locked service lists what's missing": "Layanan terkunci menampilkan langkah yang kurang",
+  "WhatsApp verification: a six-digit code sent to the citizen's number, four digits typed, and a resend timer":
+    "Verifikasi WhatsApp: kode enam digit dikirim ke nomor warga, empat digit sudah diketik, dan penghitung waktu kirim ulang",
+  "WhatsApp code": "Kode WhatsApp",
+  "Identity verified: the citizen's details matched against the civil registry at Dukcapil": "Identitas terverifikasi: data warga cocok dengan data kependudukan di Dukcapil",
+  "Identity checked with Dukcapil": "Identitas dicek ke Dukcapil",
+  "Citizens of Pangkalpinang now have one verified account and one app for the city's services and news, on Android and iPhone.":
+    "Kini warga Pangkalpinang punya satu akun terverifikasi dan satu aplikasi untuk layanan dan berita kota, di Android dan iPhone.",
 
   /* ---- Presensi PKP ---- */
   "GPS-verified check-ins replaced paper sign-in sheets for a city government.": "Presensi terverifikasi GPS menggantikan daftar hadir kertas di sebuah pemerintah kota.",
@@ -439,13 +504,20 @@ export const unchanged: string[] = [
   "Hot",
   "AI",
   "12K+",
+  "AI-Driven Product Engineer",
   "Web, UI/UX & mobile",
   "Platform",
   "Presensi PKP",
   "Presensi PKP · Flutter",
+  "PKP Smart",
+  "PKP Smart · Flutter",
+  "PKP SMART Pangkalpinang",
   "Google Play",
   "Tools",
   // Tools and stack
+  "Hive",
+  "GitLab CI",
+  "Codemagic",
   "Flutter",
   "Dart",
   "BLoC",

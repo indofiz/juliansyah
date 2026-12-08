@@ -9,7 +9,7 @@
  */
 
 import { presensiStills } from "./mockups";
-import type { AboutCard, ClientLogo, IconName, Link, LoopMedia, MockNavItem, Platform, PlaygroundItem, ProcessStep, Project, ProofItem, Testimonial } from "./types";
+import type { AboutCard, ClientLogo, IconName, Link, MockNavItem, PlaygroundItem, ProcessStep, Project, ProofItem, Testimonial } from "./types";
 
 export const site = {
   name: "Juliansyah",
@@ -66,14 +66,14 @@ export const nav = {
  * 1. Hero: who are you?
  * ------------------------------------------------------------------------- */
 export const hero = {
-  /** The pill above the headline: "Hi, I'm <name> ✳ <tagline>". The ✳ is drawn by Hero.tsx. */
-  eyebrow: { greeting: "Hi, I'm", tagline: "Your Technology Partner" },
+  /** The pill above the headline: "<role> ✳ <experience>". The ✳ is drawn by Hero.tsx. Owner's copy, 2026-12-08. */
+  eyebrow: { role: "AI-Driven Product Engineer", experience: "6+ Years Experience" },
   /** Not shown in the hero any more; used as the footer line of the Open Graph image. */
   roles: "Flutter developer · Front-end developer · UI/UX designer",
-  title: "I Engineer Digital Products That Solve Real Problems.",
-  text: "I'm a software engineer with a strong eye for design and a product-driven mindset. I turn complex challenges into intuitive, functional digital experiences that help businesses work better.",
-  primary: { label: "Let's Work Together", href: "/#contact" },
-  secondary: { label: "Explore My Work", href: "/#work" },
+  title: "I Design & Build Smart Web and Mobile Apps That Scale Your Business.",
+  text: "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.",
+  primary: { label: "Explore My Work", href: "/#work" },
+  secondary: { label: "Let's Work Together", href: "/#contact" },
   /**
    * The dashboard under the buttons: a preview of the free design system.
    * The stat card is REAL (users, client logos). The sidebar, top
@@ -190,32 +190,163 @@ export const work = {
   },
 };
 
-/** Empty slot for a project you haven't added yet. Pages for these are noindex. */
-function dummyProject(slug: string, platform: Platform, frame: LoopMedia["frame"]): Project {
-  return {
-    slug,
-    dummy: true,
-    name: `TODO: ${platform} project name`,
-    title: `TODO: outcome-led headline for a ${platform} project`,
-    summary: "TODO: two sentences: who it was for and what changed for them.",
-    client: "TODO: client",
-    role: "TODO: your role",
-    platforms: [platform],
-    year: "TODO: year",
-    metric: { value: "TODO: result", label: "TODO: what the number measures" },
-    media: { frame, label: `TODO: screen recording of the ${platform} project`, caption: "TODO: project name" },
-    caseStudy: {
-      problem: ["TODO: the problem, in the client's words."],
-      role: { summary: "TODO: what you owned.", did: ["TODO: what you did"] },
-      process: [{ title: "TODO: step", text: "TODO: what happened in this step." }],
-      decisions: [{ title: "TODO: decision", why: "TODO: why you made it." }],
-      result: { text: "TODO: what changed after launch.", metrics: [{ value: "TODO: result", label: "TODO: what the number measures" }] },
-    },
-  };
-}
-
 /** In display order. The first flagship gets the big card. */
 export const projects: Project[] = [
+  {
+    slug: "pkp-smart",
+    updated: "2026-12-08",
+    name: "PKP Smart",
+    // Only the super app itself: E-Parking, Smart Sampah, Pajak Online and the SSO get their own
+    // entries (the user, 2026-12-08). Plan: docs/plans/pkp-smart.md.
+    title: "One app and one account for Pangkalpinang's city services.",
+    summary:
+      "PKP Smart is the official super app of the Pangkalpinang city government. Citizens sign in once, verify who they are, and reach the city's services, news and updates from one home screen.",
+    client: "Pemerintah Kota Pangkalpinang · Diskominfo",
+    // The user, 2026-12-08: full stack in a team of four (a project manager, two backend
+    // developers and them): the Flutter app, UI/UX and part of the auth backend.
+    role: "Full stack: UI/UX, Flutter and auth backend",
+    platforms: ["Flutter"],
+    // The user, 2026-12-08. App Store: version 1.0 on 20 Aug, 1.3.0 on 12 Nov (checked 2026-12-08).
+    year: "2026",
+    status: "Live in production",
+    // The user, 2026-12-08.
+    metric: { value: "7,000+", label: "registered citizens" },
+    keyTech: ["Clean Architecture", "BLoC", "Firebase"],
+    // Links from the user, 2026-12-08. The App Store shows no rating yet (checked 2026-12-08).
+    stores: {
+      name: "PKP SMART Pangkalpinang",
+      appStore: "https://apps.apple.com/us/app/pkp-smart-pangkalpinang/id6798504288",
+      googlePlay: "https://play.google.com/store/apps/details?id=id.go.pangkalpinangkota.superapp",
+    },
+    media: {
+      frame: "phone",
+      label: "PKP Smart screens",
+      caption: "PKP Smart · Flutter",
+      // From the app's screenshot tool (super-apps-mobile/tool/screenshots): an invented citizen,
+      // with the banners, services and news from the city's real public CMS feed. 1290×2796 WebP.
+      screens: [
+        { src: "/projects/pkp-smart/screens/home.webp", alt: "Home screen: a search bar, the city's services as a grid of tiles, news banners and the latest Pangkalpinang news", width: 1290, height: 2796 },
+        { src: "/projects/pkp-smart/screens/services.webp", alt: "All services, grouped by category: taxes and fees, payments, education and tourism", width: 1290, height: 2796 },
+        { src: "/projects/pkp-smart/screens/news.webp", alt: "Pangkalpinang news: the latest stories from the city, each with a photo and a bookmark button", width: 1290, height: 2796 },
+        { src: "/projects/pkp-smart/screens/profile.webp", alt: "Profile: the citizen's account, settings for notifications, language and theme, and help", width: 1290, height: 2796 },
+      ],
+      // The same studio phone as Presensi: its screen is see-through, so any 430×932 screen fits.
+      stills: { card: presensiStills.front, page: presensiStills.front },
+    },
+    flagship: true,
+    // Facts: the user (2026-12-08), the super-apps-mobile repo (CLAUDE.md, pubspec, tests) and the App Store page.
+    caseStudy: {
+      problem: [
+        "The Pangkalpinang city government wanted one official app where citizens handle parking, local taxes and city information without queuing or going to an office.",
+        "TODO: what citizens had to do before PKP Smart, in the city's words.",
+      ],
+      role: {
+        summary: "In a team of four, I designed the app, built it in **Flutter** for Android and iPhone, and worked on part of the **auth backend**.",
+        did: [
+          "A team of four: a project manager, two backend developers, and me on **UI/UX design**, the **Flutter** app and part of the **auth backend**",
+          "**Clean Architecture** with **BLoC**: data, domain and presentation in every feature, with typed errors mapped to friendly messages",
+          "A home screen run from the city's **CMS**: banners, the service grid and categories, and news",
+          "**Guest mode**: browse the home screen, news and services before creating an account",
+          "**Account verification**: e-mail or WhatsApp **OTP**, then the citizen's ID (NIK) checked against **Dukcapil**, the civil registry",
+          "Services that stay **locked** until the account is verified, with the missing steps listed in place",
+          "Update and maintenance notices controlled from the CMS",
+          "An activity feed and a notification inbox, with push through **Firebase Cloud Messaging**",
+          "Light and dark themes, in Indonesian and English",
+        ],
+      },
+      process: [
+        {
+          title: "Design",
+          text: "I designed the app shell every citizen passes through: onboarding, sign-in, home, services, news, activity, notifications and profile, plus the verification steps.",
+        },
+        {
+          title: "Development",
+          text: "**Flutter** with **Clean Architecture** and **BLoC**, and **Firebase Crashlytics**, **Performance Monitoring**, **Analytics** and **Cloud Messaging**. Every merge request runs the analyzer and the tests; **Codemagic** builds and uploads each release to the stores.",
+        },
+      ],
+      stack: [
+        { group: "Architecture", items: ["Clean Architecture", "BLoC", "GetIt", "Dio", "GoRouter", "Hive"] },
+        { group: "Firebase", items: ["Crashlytics", "Performance Monitoring", "Analytics", "Cloud Messaging"] },
+        { group: "Platforms", items: ["Android", "iOS"] },
+        // super-apps-mobile, 2026-12-08: 251 test files, ~1,615 test cases; .gitlab-ci.yml, codemagic.yaml.
+        { group: "Quality", items: ["1,600+ tests", "GitLab CI", "Codemagic"] },
+      ],
+      decisions: [
+        {
+          // super-apps-mobile CLAUDE.md: guest allowlist, soft-gate verification, the lock sheet.
+          title: "Browse first, verify when it matters",
+          why: "Anyone can open the app and look around as a guest. Verification is asked for only when a citizen opens a service that needs it, and the lock sheet lists exactly which steps are missing.",
+        },
+        {
+          // CLAUDE.md: each OTP send is billed, so the first send starts only on an explicit tap;
+          // the Dukcapil call is metered against a government contract (noRetry, not re-entrant).
+          title: "Every paid call is a deliberate tap",
+          why: "Each WhatsApp or e-mail code and each **Dukcapil** check costs the city money. A code is sent only when the citizen taps to send it, never on opening a page, and the identity check never retries on its own.",
+          tradeoff: "One extra tap before the code arrives.",
+        },
+        {
+          // CLAUDE.md: RemoteConfigGate is fail-open; a banner failure hides the section.
+          title: "Fail open on the small things",
+          why: "If the update notice or the banners can't load, the app carries on without them instead of showing an error. Only a real blocking notice, like maintenance, stops the citizen.",
+        },
+        {
+          title: "Clean Architecture with BLoC",
+          why: "Each feature splits **data, domain and presentation**, and every failure is typed and turned into a clear message, so the rules are tested without a device: **1,600+ tests**.",
+        },
+      ],
+      // super-apps-mobile's screenshot tool, in the order a new citizen meets them. 1290×2796 WebP.
+      gallery: [
+        {
+          src: "/projects/pkp-smart/screens/onboarding.webp",
+          alt: "Onboarding: Pangkalpinang's Kilometre Zero monument above “Welcome to Smart App Pangkalpinang”",
+          caption: "First launch",
+          width: 1290,
+          height: 2796,
+        },
+        {
+          src: "/projects/pkp-smart/screens/login.webp",
+          alt: "Sign-in screen: the city emblem, a sign-in button, an “Explore first” button and account recovery through WhatsApp",
+          caption: "Sign in, or explore first",
+          width: 1290,
+          height: 2796,
+        },
+        {
+          src: "/projects/pkp-smart/screens/guest.webp",
+          alt: "The home screen for a guest: services, banners and news, with a lock on the services that need an account",
+          caption: "Browsing as a guest",
+          width: 1290,
+          height: 2796,
+        },
+        {
+          src: "/projects/pkp-smart/screens/locked.webp",
+          alt: "A sheet over the home screen: verify first to use Parkir, with two steps to finish, e-mail or WhatsApp and identity (NIK)",
+          caption: "A locked service lists what's missing",
+          width: 1290,
+          height: 2796,
+        },
+        {
+          src: "/projects/pkp-smart/screens/otp.webp",
+          alt: "WhatsApp verification: a six-digit code sent to the citizen's number, four digits typed, and a resend timer",
+          caption: "WhatsApp code",
+          width: 1290,
+          height: 2796,
+        },
+        {
+          src: "/projects/pkp-smart/screens/verified.webp",
+          alt: "Identity verified: the citizen's details matched against the civil registry at Dukcapil",
+          caption: "Identity checked with Dukcapil",
+          width: 1290,
+          height: 2796,
+        },
+      ],
+      result: {
+        text: "Citizens of Pangkalpinang now have one verified account and one app for the city's services and news, on Android and iPhone.",
+        metrics: [
+          { value: "7,000+", label: "registered citizens" },
+        ],
+      },
+    },
+  },
   {
     slug: "presensi-pkp",
     updated: "2026-11-16",
@@ -420,106 +551,6 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "alindo-company-website",
-    updated: "2026-11-17",
-    name: "Alindo Company Website",
-    title: "Redesigned an IT company's website so visitors see what it does from the first screen.",
-    summary:
-      "A redesign of the company website for Alindo, an IT company offering six services and six products, from web and mobile apps to AI and cloud. I worked alone, from UX and visual design in Figma to the HTML, Tailwind and JavaScript build.",
-    // Confirmed by the user, 2026-11-15: solo, 2026, Figma + Claude, Tailwind, plain HTML,
-    // every page designed and built by them. It went live and has since been replaced.
-    // No links: neither the company's site nor any copy of the build is shown.
-    client: "PT Alnair Inovasi Solusindo (Alindo)",
-    // The user, 2026-11-17: "UI UX | Front End", as written.
-    role: "UI UX | Front End",
-    platforms: ["Design", "Web"],
-    year: "2026",
-    // Lighthouse 13.6 on the local build, median of 5 runs, 2026-11-17
-    // (docs/evidence/alindo/lighthouse.md). Chosen by the user. Mobile performance was 60.
-    metric: { value: "92", label: "Lighthouse performance, desktop" },
-    lighthouse: { device: "desktop", performance: 92, accessibility: 92, bestPractices: 96, seo: 100 },
-    media: {
-      frame: "browser",
-      label: "Alindo company website, homepage",
-      caption: "Alindo · HTML and Tailwind",
-      // The local build at 1440×900, 2×, scaled to 2560×1600 (scripts/record-scroll.mjs with a
-      // .png): the frame both scroll videos start and end on, so they fade in without a shift.
-      screens: [
-        {
-          src: "/projects/alindo/screens/home.webp",
-          alt: "Alindo homepage: the headline “Engineering Digital Solutions for a Better Tomorrow” above four reasons to choose Alindo",
-          width: 2560,
-          height: 1600,
-        },
-      ],
-      // Recorded from the local build, 2026-11-17 (scripts/tours/alindo-*.json).
-      // card: hero → About → Services → back up, 8 s, 960×600. page: the whole homepage, 18 s, 1280×800.
-      scroll: {
-        card: { webm: "/projects/alindo/video/card.webm", mp4: "/projects/alindo/video/card.mp4" },
-        page: { webm: "/projects/alindo/video/full.webm", mp4: "/projects/alindo/video/full.mp4" },
-      },
-    },
-    // Noindex until the metric and result are in.
-    dummy: true,
-    caseStudy: {
-      problem: [
-        "Alindo offers six services and six products, from web and mobile apps to AI, cloud and cyber security. The website had to explain all of that to a first-time visitor, give every service and product its own page, show the clients and partners behind it, and lead to a project enquiry.",
-        "TODO: what wasn't working on the old page, or what Alindo asked for.",
-      ],
-      role: {
-        summary: "I worked alone, from UX and visual design in Figma to slicing the design and building it in HTML, CSS and JavaScript.",
-        did: [
-          "Site map and wireframes for every page",
-          "Visual design in Figma, in the brand's navy and orange",
-          "A page for each of the six services and six products, plus about, contact and the portfolio",
-          "Slicing the design into assets: logo, icons and illustrations",
-          "Responsive HTML with Tailwind CSS, from phone to desktop",
-          "A mega menu for the six products, a mobile menu and a navbar that changes on scroll, in plain JavaScript",
-          "Scroll animations with GSAP and ScrollTrigger",
-          "Labelled sections and menus for screen readers, and lazy-loaded images",
-        ],
-      },
-      process: [
-        {
-          title: "Structure",
-          text: "Mapped the site around Alindo's offer: a homepage that runs from why choose us through the six services, clients, partners and technology alliance to a call to start a project, then a page for each service and product.",
-        },
-        {
-          title: "Design",
-          text: "Designed every page in Figma in the brand's navy and orange, with the Outfit typeface.",
-        },
-        {
-          title: "Build",
-          text: "Sliced the design into HTML with Tailwind, wrote the interactions in plain JavaScript and the motion with GSAP, with Claude as an AI assistant.",
-        },
-      ],
-      decisions: [
-        {
-          title: "One message above the fold",
-          why: "The headline, both next steps (start a project, see the products) and four reasons to choose Alindo all fit on the first screen, so a visitor knows what the company does without scrolling.",
-        },
-        {
-          title: "Plain HTML and Tailwind, no framework",
-          why: "Static pages with no build step, so the site can be hosted anywhere and handed over as files.",
-          tradeoff: "Tailwind's CDN script builds the styles in the browser on every visit. A compiled CSS file would load faster.",
-        },
-        {
-          title: "One shared script for the site chrome",
-          why: "The navbar, mobile menu and mega menu live in one file that every page loads, while each page loads only its own animations.",
-        },
-        {
-          title: "Motion that follows the scroll",
-          why: "GSAP's ScrollTrigger brings each section in as it reaches the screen: the reasons to choose Alindo, a split reveal for About, a dark reveal for the services and a scatter for the client logos.",
-        },
-      ],
-      result: {
-        text: "TODO: client feedback, or what changed after it went live in 2026.",
-        // The Lighthouse scores show as rings above (project.lighthouse).
-        metrics: [],
-      },
-    },
-  },
-  {
     slug: "malinau-portal",
     updated: "2026-11-17",
     name: "Malinau Regency Portal",
@@ -671,7 +702,106 @@ export const projects: Project[] = [
       links: [{ label: "Visit the live site", href: "https://malinau.go.id" }],
     },
   },
-  dummyProject("dummy-flutter-app", "Flutter", "phone"),
+  {
+    slug: "alindo-company-website",
+    updated: "2026-11-17",
+    name: "Alindo Company Website",
+    title: "Redesigned an IT company's website so visitors see what it does from the first screen.",
+    summary:
+      "A redesign of the company website for Alindo, an IT company offering six services and six products, from web and mobile apps to AI and cloud. I worked alone, from UX and visual design in Figma to the HTML, Tailwind and JavaScript build.",
+    // Confirmed by the user, 2026-11-15: solo, 2026, Figma + Claude, Tailwind, plain HTML,
+    // every page designed and built by them. It went live and has since been replaced.
+    // No links: neither the company's site nor any copy of the build is shown.
+    client: "PT Alnair Inovasi Solusindo (Alindo)",
+    // The user, 2026-11-17: "UI UX | Front End", as written.
+    role: "UI UX | Front End",
+    platforms: ["Design", "Web"],
+    year: "2026",
+    // Lighthouse 13.6 on the local build, median of 5 runs, 2026-11-17
+    // (docs/evidence/alindo/lighthouse.md). Chosen by the user. Mobile performance was 60.
+    metric: { value: "92", label: "Lighthouse performance, desktop" },
+    lighthouse: { device: "desktop", performance: 92, accessibility: 92, bestPractices: 96, seo: 100 },
+    media: {
+      frame: "browser",
+      label: "Alindo company website, homepage",
+      caption: "Alindo · HTML and Tailwind",
+      // The local build at 1440×900, 2×, scaled to 2560×1600 (scripts/record-scroll.mjs with a
+      // .png): the frame both scroll videos start and end on, so they fade in without a shift.
+      screens: [
+        {
+          src: "/projects/alindo/screens/home.webp",
+          alt: "Alindo homepage: the headline “Engineering Digital Solutions for a Better Tomorrow” above four reasons to choose Alindo",
+          width: 2560,
+          height: 1600,
+        },
+      ],
+      // Recorded from the local build, 2026-11-17 (scripts/tours/alindo-*.json).
+      // card: hero → About → Services → back up, 8 s, 960×600. page: the whole homepage, 18 s, 1280×800.
+      scroll: {
+        card: { webm: "/projects/alindo/video/card.webm", mp4: "/projects/alindo/video/card.mp4" },
+        page: { webm: "/projects/alindo/video/full.webm", mp4: "/projects/alindo/video/full.mp4" },
+      },
+    },
+    // Noindex until the metric and result are in.
+    dummy: true,
+    caseStudy: {
+      problem: [
+        "Alindo offers six services and six products, from web and mobile apps to AI, cloud and cyber security. The website had to explain all of that to a first-time visitor, give every service and product its own page, show the clients and partners behind it, and lead to a project enquiry.",
+        "TODO: what wasn't working on the old page, or what Alindo asked for.",
+      ],
+      role: {
+        summary: "I worked alone, from UX and visual design in Figma to slicing the design and building it in HTML, CSS and JavaScript.",
+        did: [
+          "Site map and wireframes for every page",
+          "Visual design in Figma, in the brand's navy and orange",
+          "A page for each of the six services and six products, plus about, contact and the portfolio",
+          "Slicing the design into assets: logo, icons and illustrations",
+          "Responsive HTML with Tailwind CSS, from phone to desktop",
+          "A mega menu for the six products, a mobile menu and a navbar that changes on scroll, in plain JavaScript",
+          "Scroll animations with GSAP and ScrollTrigger",
+          "Labelled sections and menus for screen readers, and lazy-loaded images",
+        ],
+      },
+      process: [
+        {
+          title: "Structure",
+          text: "Mapped the site around Alindo's offer: a homepage that runs from why choose us through the six services, clients, partners and technology alliance to a call to start a project, then a page for each service and product.",
+        },
+        {
+          title: "Design",
+          text: "Designed every page in Figma in the brand's navy and orange, with the Outfit typeface.",
+        },
+        {
+          title: "Build",
+          text: "Sliced the design into HTML with Tailwind, wrote the interactions in plain JavaScript and the motion with GSAP, with Claude as an AI assistant.",
+        },
+      ],
+      decisions: [
+        {
+          title: "One message above the fold",
+          why: "The headline, both next steps (start a project, see the products) and four reasons to choose Alindo all fit on the first screen, so a visitor knows what the company does without scrolling.",
+        },
+        {
+          title: "Plain HTML and Tailwind, no framework",
+          why: "Static pages with no build step, so the site can be hosted anywhere and handed over as files.",
+          tradeoff: "Tailwind's CDN script builds the styles in the browser on every visit. A compiled CSS file would load faster.",
+        },
+        {
+          title: "One shared script for the site chrome",
+          why: "The navbar, mobile menu and mega menu live in one file that every page loads, while each page loads only its own animations.",
+        },
+        {
+          title: "Motion that follows the scroll",
+          why: "GSAP's ScrollTrigger brings each section in as it reaches the screen: the reasons to choose Alindo, a split reveal for About, a dark reveal for the services and a scatter for the client logos.",
+        },
+      ],
+      result: {
+        text: "TODO: client feedback, or what changed after it went live in 2026.",
+        // The Lighthouse scores show as rings above (project.lighthouse).
+        metrics: [],
+      },
+    },
+  },
 ];
 
 /** Headings on the case study pages (/work/<slug>). */

@@ -8,8 +8,11 @@ export function nextProject(projects: Project[], slug: string): Project {
   return projects[(i + 1) % projects.length];
 }
 
-/** The big card on the homepage: the first flagship, else the first project. */
-export const flagshipProject = (projects: Project[]): Project => projects.find((p) => p.flagship) ?? projects[0];
+/** The big cards on the homepage, in order: every flagship, else the first project. */
+export function flagshipProjects(projects: Project[]): Project[] {
+  const flagships = projects.filter((p) => p.flagship);
+  return flagships.length ? flagships : projects.slice(0, 1);
+}
 
 /** Real (non-dummy) projects: the only ones in the sitemap and search results. */
 export const publishedProjects = (projects: Project[]): Project[] => projects.filter((p) => !p.dummy);

@@ -62,7 +62,7 @@
   padding-top: clamp(6.25rem, 13vh, 8.25rem);
 }
 
-/* Greeting pill: "Hi, I'm Juliansyah ✳ Your Technology Partner". */
+/* Pill above the headline: "AI-Driven Product Engineer ✳ 6+ Years Experience". */
 .hero-eyebrow {
   display: inline-flex;
   flex-wrap: wrap;
@@ -81,10 +81,6 @@
 
 .hero-eyebrow b {
   font-weight: 600;
-  color: var(--text);
-}
-
-.hero-eyebrow-tagline {
   color: var(--text);
 }
 
@@ -491,7 +487,7 @@
 
 .work-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -2163,9 +2159,6 @@ a.about-social:focus-visible {
     display: none;
   }
   .proof-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .work-list {
     grid-template-columns: 1fr 1fr;
   }
   .proof-globe-space {
