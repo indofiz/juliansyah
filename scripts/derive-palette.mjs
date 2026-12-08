@@ -1,6 +1,6 @@
 /**
- * Prints a new accent palette for src/lib/palettes.ts, made from the default
- * palette (ember) by moving every colour to another hue while keeping its
+ * Prints a new accent palette for src/lib/palettes.ts, made from the ember
+ * palette by moving every colour to another hue while keeping its
  * OKLCH lightness, so contrast stays where ember has it. Colours that can't
  * keep their saturation at that lightness lose some (lightness wins).
  *
@@ -84,7 +84,8 @@ const contrast = (x, y) => {
   return ((a + 0.05) / (b + 0.05)).toFixed(2);
 };
 
-const base = palettes[0];
+// Ember, not the default (orange): its lighter accent is the reference every other palette was made from.
+const base = palettes.find((p) => p.id === "ember");
 const rgb = Object.fromEntries(Object.entries(base.rgb).map(([k, v]) => [k, toHex(shift(parseHex(v)))]));
 const raw = Object.fromEntries(Object.entries(base.raw).map(([k, v]) => [k, shiftValue(v)]));
 const scene = { rim: toHex(shift(parseHex(base.scene.rim))), canvas: toHex(shift(parseHex(base.scene.canvas))) };

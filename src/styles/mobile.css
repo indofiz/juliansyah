@@ -1070,6 +1070,17 @@
 
 /* One work card per row on phones. */
 @media (max-width: 640px) {
+  /* Phones: the header shows the J alone (its link is still named "Home"),
+     a little bigger so it stands on its own. Tablets keep the wordmark. */
+  .site-header .logo-word {
+    display: none;
+  }
+
+  .site-header .logo-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
   /* Before and after screenshots: one above the other. */
   .cs-ba {
     grid-template-columns: 1fr;

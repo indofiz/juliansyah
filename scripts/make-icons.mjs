@@ -2,14 +2,17 @@
  * App icons from the J mark (public/FAVICON.png, redrawn as shapes so every
  * size is sharp). Run `npm run icons` after changing the mark.
  *
- *   src/app/icon.svg          browser tab icon (next to favicon.ico)
+ *   src/app/icon.svg          browser tab icon
+ *   src/app/favicon.ico       16, 32 and 48 px, for browsers without SVG icons (copied to public/)
  *   src/app/apple-icon.png    180×180, iOS home screen (full-bleed, iOS rounds it)
  *   public/icons/icon-192.png, icon-512.png    web manifest, round like the favicon
  *   public/icons/maskable-512.png               web manifest, full-bleed, mark in the safe zone
  *
  * Geometry is in the 412×412 space of FAVICON.png: a black disc, a white J
- * (43.5 thick) and the red-orange bar above it. The logo keeps its own
- * colours; it doesn't follow the site's accent palette.
+ * (43.5 thick) and the orange bar above it (#fa7300 since 2026-12-08, the
+ * site's default "orange" palette; FAVICON.png's was #ff5029). These icons keep those
+ * colours; the header's J (Logo in ui/primitives.tsx) has the same shapes,
+ * with the bar in the visitor's accent palette (orange, the default, matches).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +22,8 @@ const SIZE = 412;
 const C = SIZE / 2;
 const INK = [0, 0, 0];
 const WHITE = [255, 255, 255];
-const BAR = [255, 80, 41]; // #ff5029, sampled from FAVICON.png
+const BAR_HEX = "#fa7300"; // = the accent of the "orange" palette (src/lib/palettes.ts)
+const BAR = [1, 3, 5].map((i) => parseInt(BAR_HEX.slice(i, i + 2), 16));
 
 // The J: top bar, right stem, left leg, and the bowl joining them.
 const J = { left: 119, right: 292.5, top: 142, barBottom: 185.5, stem: 249, leg: 162.5, legTop: 228, bowlY: 260 };
@@ -78,7 +82,7 @@ function render(px, { round, scale = 1 }) {
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${SIZE} ${SIZE}">
   <circle cx="${C}" cy="${C}" r="${C}" fill="#000"/>
-  <rect x="${RED.x0}" y="${RED.y0}" width="${RED.x1 - RED.x0}" height="${RED.y1 - RED.y0}" fill="#ff5029"/>
+  <rect x="${RED.x0}" y="${RED.y0}" width="${RED.x1 - RED.x0}" height="${RED.y1 - RED.y0}" fill="${BAR_HEX}"/>
   <path fill="#fff" d="M${J.left} ${J.top}H${J.right}V${J.bowlY}A${outerR} ${outerR} 0 0 1 ${J.left} ${J.bowlY}V${J.legTop}H${J.leg}V${J.bowlY}A${innerR} ${innerR} 0 0 0 ${J.stem} ${J.bowlY}V${J.barBottom}H${J.left}Z"/>
 </svg>
 `;
@@ -91,7 +95,31 @@ const out = (rel, data) => {
   console.log(`${rel}  ${(data.length / 1024).toFixed(1)} KB`);
 };
 
+/** An .ico holding PNG images (every current browser reads PNG inside .ico). */
+function ico(sizes) {
+  const pngs = sizes.map((px) => render(px, { round: true }));
+  const head = Buffer.alloc(6 + 16 * sizes.length);
+  head.writeUInt16LE(0, 0);
+  head.writeUInt16LE(1, 2); // icon
+  head.writeUInt16LE(sizes.length, 4);
+  let offset = head.length;
+  sizes.forEach((px, i) => {
+    const e = 6 + 16 * i;
+    head.writeUInt8(px >= 256 ? 0 : px, e);
+    head.writeUInt8(px >= 256 ? 0 : px, e + 1);
+    head.writeUInt16LE(1, e + 4); // planes
+    head.writeUInt16LE(32, e + 6); // bits per pixel
+    head.writeUInt32LE(pngs[i].length, e + 8);
+    head.writeUInt32LE(offset, e + 12);
+    offset += pngs[i].length;
+  });
+  return Buffer.concat([head, ...pngs]);
+}
+
 out("src/app/icon.svg", svg);
+const favicon = ico([16, 32, 48]);
+out("src/app/favicon.ico", favicon);
+out("public/favicon.ico", favicon);
 // The mark's farthest corner sits ~0.8 of the radius out; 0.92 keeps it off the edge on a rounded square.
 out("src/app/apple-icon.png", render(180, { round: false, scale: 0.92 }));
 out("public/icons/icon-192.png", render(192, { round: true }));

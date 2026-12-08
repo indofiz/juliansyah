@@ -113,36 +113,26 @@ export function GlowFrame({
 }
 
 /**
- * Small orb mark + two-tone spaced wordmark. Replace with your own logo.
- * `decorative` renders it as plain, unfocusable markup (inside mock UIs);
- * each copy on a page needs its own `gradientId`.
+ * The J mark (the favicon's J, from the v1 site: same shapes as
+ * src/app/icon.svg) + two-tone spaced wordmark. Only the bar above the J
+ * follows the accent palette; the disc and the J keep their colours.
+ * On phones the header hides the wordmark (.logo-word, mobile.css).
+ * `decorative` renders it as plain, unfocusable markup (inside mock UIs).
  */
-export async function Logo({
-  compact = false,
-  decorative = false,
-  gradientId = "lm-g",
-}: {
-  compact?: boolean;
-  decorative?: boolean;
-  gradientId?: string;
-}) {
+export async function Logo({ compact = false, decorative = false }: { compact?: boolean; decorative?: boolean }) {
   const { site, ui, locale } = await getContent();
   const content = (
     <>
-      <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <defs>
-          <radialGradient id={gradientId} cx="35%" cy="30%" r="75%">
-            <stop offset="0" style={{ stopColor: "var(--logo-light)" }} />
-            <stop offset="0.45" style={{ stopColor: "var(--accent)" }} />
-            <stop offset="1" style={{ stopColor: "var(--accent-800)" }} />
-          </radialGradient>
-        </defs>
-        <circle cx="16" cy="16" r="11" fill={`url(#${gradientId})`} />
-        <ellipse cx="16" cy="16" rx="15" ry="5.5" fill="none" style={{ stroke: "var(--accent-bright)" }} strokeWidth="1.4" transform="rotate(-24 16 16)" opacity="0.85" />
-        <circle cx="25.5" cy="10" r="1.6" style={{ fill: "var(--accent-50)" }} />
+      <svg className="logo-mark" viewBox="0 0 412 412" aria-hidden="true">
+        <circle className="logo-disc" cx="206" cy="206" r="200" />
+        <rect className="logo-bar" x="183" y="64" width="110" height="44" />
+        <path
+          className="logo-j"
+          d="M119 142H292.5V260A86.75 86.75 0 0 1 119 260V228H162.5V260A43.25 43.25 0 0 0 249 260V185.5H119Z"
+        />
       </svg>
       {!compact && (
-        <span>
+        <span className="logo-word">
           {site.wordmark.first}
           <span className="logo-second">{site.wordmark.second}</span>
         </span>
