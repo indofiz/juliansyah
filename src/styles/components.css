@@ -260,6 +260,23 @@
   flex: none;
 }
 
+/* The J keeps the favicon's black disc and white letter; a hairline ring
+   keeps the disc's edge visible on the near-black page. Only the bar
+   follows the palette (and cross-fades with it, see setAccent). */
+.logo-disc {
+  fill: #000;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 12;
+}
+
+.logo-bar {
+  fill: var(--accent);
+}
+
+.logo-j {
+  fill: #fff;
+}
+
 .logo-second {
   color: var(--accent);
 }

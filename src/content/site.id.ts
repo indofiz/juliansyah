@@ -37,7 +37,8 @@ export const id: Record<string, string> = {
 
   /* ---- Hero ---- */
   // \u2060 (word joiner) keeps the dash on the line before it, never at the start of one.
-  "6+ Years Experience": "Pengalaman 6+ Tahun",
+  "Hi, I'm Product Engineer": "Hai, saya Product Engineer",
+  "{years}+ Years Exp": "Pengalaman {years}+ Tahun",
   "I Design & Build Smart Web and Mobile Apps That Scale Your Business.":
     "Saya Merancang & Membangun Aplikasi Web dan Mobile Cerdas yang Membesarkan Bisnis Anda.",
   "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.":
@@ -111,6 +112,8 @@ export const id: Record<string, string> = {
   "Profile: the citizen's account, settings for notifications, language and theme, and help": "Profil: akun warga, pengaturan notifikasi, bahasa, dan tema, serta bantuan",
   "The Pangkalpinang city government wanted one official app where citizens handle parking, local taxes and city information without queuing or going to an office.":
     "Pemerintah Kota Pangkalpinang menginginkan satu aplikasi resmi tempat warga mengurus parkir, pajak daerah, dan informasi kota tanpa antre dan tanpa datang ke kantor.",
+  "Before PKP Smart, every city service stood on its own, and some were still handled by hand.":
+    "Sebelum ada PKP Smart, setiap layanan kota berjalan sendiri-sendiri, dan sebagian masih dilakukan secara manual.",
   "In a team of four, I designed the app, built it in **Flutter** for Android and iPhone, and worked on part of the **auth backend**.":
     "Dalam tim berempat, saya merancang aplikasinya, membangunnya dengan **Flutter** untuk Android dan iPhone, dan ikut mengerjakan sebagian **backend autentikasi**.",
   "A team of four: a project manager, two backend developers, and me on **UI/UX design**, the **Flutter** app and part of the **auth backend**":
@@ -504,7 +507,6 @@ export const unchanged: string[] = [
   "Hot",
   "AI",
   "12K+",
-  "AI-Driven Product Engineer",
   "Web, UI/UX & mobile",
   "Platform",
   "Presensi PKP",

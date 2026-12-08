@@ -45,7 +45,6 @@ type RawToken =
   | "bar-tint" // frosted glass bars over the globe
   | "bezel-end" // dark end of the phone and screen frame bezels
   | "sheen" // warm white in the primary button's light sweep
-  | "logo-light" // logo orb highlight
   | "avatar-1" // sample avatar orb in the hero dashboard: light, mid, dark
   | "avatar-2"
   | "avatar-3";
@@ -62,6 +61,42 @@ export type Palette = {
 };
 
 export const palettes = [
+  {
+    // The default: the bar of the J logo (#fa7300, src/app/icon.svg).
+    // `npm run palette -- orange "Orange" 48.8`, then accent set to the logo's
+    // own colour (darker than ember's lightness, so the rest follows: accent-2,
+    // 600, 700 deeper). Accent on the background 7.4:1, ink on accent 6.8:1.
+    id: "orange",
+    label: "Orange",
+    rgb: {
+      accent: "#fa7300",
+      "accent-2": "#e05f00",
+      "accent-bright": "#fed5bf",
+      "accent-pale": "#ffe5d9",
+      "accent-ink": "#1b0c05",
+      "accent-50": "#fef6f2",
+      "accent-200": "#feddcc",
+      "accent-600": "#c25000",
+      "accent-700": "#9e4100",
+      "accent-800": "#3e1f0d",
+      "accent-900": "#271308",
+      glass: "#110a07",
+      "glass-menu": "#090604",
+    },
+    raw: {
+      "hero-1": "rgba(78, 43, 24, 0.8)",
+      "hero-2": "rgba(61, 33, 18, 0.62)",
+      "hero-3": "rgba(35, 17, 7, 0.4)",
+      "hero-4": "rgba(16, 7, 4, 0.16)",
+      "bar-tint": "rgba(21, 12, 7, 0.22)",
+      "bezel-end": "#110c09",
+      sheen: "#fbf3ef",
+      "avatar-1": "#ffddcc",
+      "avatar-2": "#dd8350",
+      "avatar-3": "#6d3819",
+    },
+    scene: { rim: "#ffe6d9", canvas: "#060301", bloom: 1.15 },
+  },
   {
     id: "ember",
     label: "Ember",
@@ -88,7 +123,6 @@ export const palettes = [
       "bar-tint": "rgba(20, 13, 6, 0.22)",
       "bezel-end": "#100c08",
       sheen: "#faf4ee",
-      "logo-light": "#ffe2bd",
       "avatar-1": "#ffe1a8",
       "avatar-2": "#d38b3a",
       "avatar-3": "#6b3a12",
@@ -124,7 +158,6 @@ export const palettes = [
       "bar-tint": "rgba(13, 16, 7, 0.22)",
       "bezel-end": "#0c0e09",
       sheen: "#f3f6ef",
-      "logo-light": "#deeec5",
       "avatar-1": "#d9efb5",
       "avatar-2": "#8bab4b",
       "avatar-3": "#3e5015",
@@ -160,7 +193,6 @@ export const palettes = [
       "bar-tint": "rgba(7, 17, 12, 0.22)",
       "bezel-end": "#090e0b",
       sheen: "#f0f7f3",
-      "logo-light": "#c7f4da",
       "avatar-1": "#b7f6d3",
       "avatar-2": "#44b581",
       "avatar-3": "#0a5638",
@@ -195,7 +227,6 @@ export const palettes = [
       "bar-tint": "rgba(5, 17, 18, 0.22)",
       "bezel-end": "#080e0f",
       sheen: "#eef7f8",
-      "logo-light": "#baf3f9",
       "avatar-1": "#a4f5fe",
       "avatar-2": "#0fb1c0",
       "avatar-3": "#01535a",
@@ -231,7 +262,6 @@ export const palettes = [
       "bar-tint": "rgba(9, 15, 23, 0.22)",
       "bezel-end": "#0a0d11",
       sheen: "#f1f6fc",
-      "logo-light": "#d8e9fe",
       "avatar-1": "#d5e7ff",
       "avatar-2": "#63a0ec",
       "avatar-3": "#254976",
@@ -268,7 +298,6 @@ export const palettes = [
       "bar-tint": "rgba(15, 13, 22, 0.22)",
       "bezel-end": "#0d0c11",
       sheen: "#f5f4fc",
-      "logo-light": "#e7e3ff",
       "avatar-1": "#e5e1fe",
       "avatar-2": "#a18de6",
       "avatar-3": "#4b3e72",
@@ -304,7 +333,6 @@ export const palettes = [
       "bar-tint": "rgba(21, 11, 15, 0.22)",
       "bezel-end": "#110b0d",
       sheen: "#fbf2f5",
-      "logo-light": "#fedde8",
       "avatar-1": "#fedae6",
       "avatar-2": "#db79a1",
       "avatar-3": "#6c334b",

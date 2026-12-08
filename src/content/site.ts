@@ -65,9 +65,18 @@ export const nav = {
 /* ---------------------------------------------------------------------------
  * 1. Hero: who are you?
  * ------------------------------------------------------------------------- */
+/**
+ * Working since 2020 (user, 2026-11-12): 6 in 2026, 7 in 2027. Counted at
+ * build time (the page is static), so it goes up with the first deploy of the year.
+ */
+export const yearsOfExperience = new Date().getFullYear() - 2020;
+
 export const hero = {
-  /** The pill above the headline: "<role> ✳ <experience>". The ✳ is drawn by Hero.tsx. Owner's copy, 2026-12-08. */
-  eyebrow: { role: "AI-Driven Product Engineer", experience: "6+ Years Experience" },
+  /**
+   * The pill above the headline: "<role> ✳ <experience>". The ✳ is drawn by Hero.tsx. Owner's copy, 2026-12-08.
+   * `{years}` is replaced with yearsOfExperience by Hero.tsx.
+   */
+  eyebrow: { role: "Hi, I'm Product Engineer", experience: "{years}+ Years Exp" },
   /** Not shown in the hero any more; used as the footer line of the Open Graph image. */
   roles: "Flutter developer · Front-end developer · UI/UX designer",
   title: "I Design & Build Smart Web and Mobile Apps That Scale Your Business.",
@@ -142,8 +151,7 @@ export const proof = {
     { icon: "shield", value: "99.9%", label: "Crash-free sessions" },
     // Same organisations as the logo strip in the hero, so the two never disagree.
     { icon: "award", value: String(hero.dashboard.clients.logos.length), label: "Client organisations" },
-    // Working since 2020 (user, 2026-11-12). Counted at build time, so a rebuild keeps it current.
-    { icon: "clock", value: `${new Date().getFullYear() - 2020}+`, label: "Years of experience" },
+    { icon: "clock", value: `${yearsOfExperience}+`, label: "Years of experience" },
     { icon: "layers", value: "3", label: "Web, UI/UX & mobile" },
   ] satisfies ProofItem[],
 };
@@ -238,7 +246,8 @@ export const projects: Project[] = [
     caseStudy: {
       problem: [
         "The Pangkalpinang city government wanted one official app where citizens handle parking, local taxes and city information without queuing or going to an office.",
-        "TODO: what citizens had to do before PKP Smart, in the city's words.",
+        // The user, 2026-12-08.
+        "Before PKP Smart, every city service stood on its own, and some were still handled by hand.",
       ],
       role: {
         summary: "In a team of four, I designed the app, built it in **Flutter** for Android and iPhone, and worked on part of the **auth backend**.",

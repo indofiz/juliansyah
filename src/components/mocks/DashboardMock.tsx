@@ -59,7 +59,7 @@ export async function DashboardMock() {
     <div className="mock">
       <aside className="mock-side" aria-hidden="true">
         <div className="mock-brand">
-          <Logo decorative gradientId="lm-g-mock" />
+          <Logo decorative />
           <span className="mock-collapse">
             <Icon name="chevronRight" size={13} style={{ transform: "rotate(180deg)" }} />
           </span>

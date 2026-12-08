@@ -5,8 +5,7 @@ Answers: role full stack in a team of four (PM, two backend, the owner on Flutte
 of the auth backend; the SSO gets its own entry), year 2026, live on both stores, 7,000+
 registered citizens. The App Store page (checked 2026-12-08) shows no rating yet.
 Changes while building: the card slideshow uses News instead of Activity (the activity feed is
-all parking and tax items, i.e. features); the case study has one TODO left (what citizens did
-before). Gallery as in §3.
+all parking and tax items, i.e. features); the "before" line came from the owner (2026-12-08), so no TODO is left. Gallery as in §3.
 
 Goal: add **PKP Smart**, the Pangkalpinang city super app, to Selected work as
 a big card the same size as Presensi's, placed **above** Presensi. Show only the

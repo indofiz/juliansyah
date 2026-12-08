@@ -1,4 +1,5 @@
 import { getContent } from "@/content";
+import { yearsOfExperience } from "@/content/site";
 import { Icon } from "../ui/Icon";
 import { Button, GlowFrame } from "../ui/primitives";
 import { DashboardMock } from "../mocks/DashboardMock";
@@ -40,7 +41,7 @@ export async function Hero() {
           <b>{hero.eyebrow.role}</b>
           <Spark />
           <span className="sr-only">, </span>
-          <span>{hero.eyebrow.experience}</span>
+          <span>{hero.eyebrow.experience.replace("{years}", String(yearsOfExperience))}</span>
         </p>
         <h1 id="hero-title" className="hero-title grad-text">
           {hero.title}
