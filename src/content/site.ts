@@ -238,7 +238,8 @@ export const projects: Project[] = [
     caseStudy: {
       problem: [
         "The Pangkalpinang city government wanted one official app where citizens handle parking, local taxes and city information without queuing or going to an office.",
-        "TODO: what citizens had to do before PKP Smart, in the city's words.",
+        // The user, 2026-12-08.
+        "Before PKP Smart, every city service stood on its own, and some were still handled by hand.",
       ],
       role: {
         summary: "In a team of four, I designed the app, built it in **Flutter** for Android and iPhone, and worked on part of the **auth backend**.",
