@@ -37,7 +37,8 @@ export const id: Record<string, string> = {
 
   /* ---- Hero ---- */
   // \u2060 (word joiner) keeps the dash on the line before it, never at the start of one.
-  "6+ Years Experience": "Pengalaman 6+ Tahun",
+  "Hi, I'm Product Engineer": "Hai, saya Product Engineer",
+  "{years}+ Years Exp": "Pengalaman {years}+ Tahun",
   "I Design & Build Smart Web and Mobile Apps That Scale Your Business.":
     "Saya Merancang & Membangun Aplikasi Web dan Mobile Cerdas yang Membesarkan Bisnis Anda.",
   "Combining 6 years of frontend, mobile, and UI/UX expertise with modern AI workflows to turn complex ideas into fast, intuitive products—trusted by 12,000+ active users.":
@@ -506,7 +507,6 @@ export const unchanged: string[] = [
   "Hot",
   "AI",
   "12K+",
-  "AI-Driven Product Engineer",
   "Web, UI/UX & mobile",
   "Platform",
   "Presensi PKP",
